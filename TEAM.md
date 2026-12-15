@@ -1,11 +1,15 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: 3AE
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): 3AE
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Phạm Lê Chuẩn | 202603784 | P2 + P5 | CP2 đo lường, CP4 so cặp, CP5 readiness, CP6 hồ sơ và demo |
+| Nguyễn Tài Minh Huy | 202603828 | P1 + P3 | CP1 hợp đồng, CP3 quy lỗi |
+| Ngô Chí Vĩnh | 202603724 | P4 | CP4 sửa sản phẩm B1–B5 |
+
+> MSHV đầy đủ do nhóm cung cấp lần lượt là `2A202603784`, `2A202603828`, `2A202603724`. Theo yêu cầu của bài, cột MSHV ở trên ghi phần chữ số để `run.py` tìm đúng tệp cá nhân.
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
