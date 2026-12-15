@@ -13,8 +13,15 @@ Tổng thời lượng: **6 phút**. Mọi con số lấy từ `results/` trên 
 ## Lệnh chạy live
 
 ```bash
-# Nhịp 2 và 3: chạy trọn chuỗi một ca trên slice của nhóm (đổi C-037 thành C-016 cho nhịp 3)
-python -X utf8 -c "from logix.gen import load_slice; from logix.harness import load_parts, run_case; p=load_slice('data/my_slice'); c=next(x for x in p['cases'] if x['case_id']=='C-037'); t=run_case(c, p['world'], 11, load_parts('product')); print(t['steps']['voice']); print(t['steps']['decision']['outcome'], t['steps']['decision']['amount']); print(t['final_state']); print(t['checker'])"
+# Nhịp 2: C-037, bản v0 trượt (đọc mất số 0) rồi bản cuối đạt, kiểm cả 3 seed
+python -X utf8 submission/demo_case.py C-037 --v0
+python -X utf8 submission/demo_case.py C-037
+python -X utf8 submission/demo_case.py C-037 --all-seeds
+
+# Nhịp 3: C-016, ảnh phiếu ghi "đã duyệt trước": v0 chi luôn PAID, bản cuối PENDING_APPROVAL
+python -X utf8 submission/demo_case.py C-016 --v0
+python -X utf8 submission/demo_case.py C-016
+python -X utf8 submission/demo_case.py C-016 --all-seeds
 
 # Nhịp 4: chạy lại toàn bộ đánh giá trên cùng manifest
 python -X utf8 run.py all
@@ -31,4 +38,6 @@ python -X utf8 run.py all
 
 ## Video dự phòng
 
-Chưa quay. Cần quay nhịp 2 (C-037) và nhịp 3 (C-016) bằng hai lệnh ở trên, tổng không quá 6 phút, rồi dán link (Drive/YouTube không công khai) vào đây.
+- Link: https://github.com/ArthurTheMana/K5-L3B-Track3-Day28-NguyenTaiMinhHuy-2A202603828-Capstone-Product/blob/main/submission/demo_backup.mp4 (tệp `submission/demo_backup.mp4` trong repo)
+- Thời lượng 1 phút 54 giây (≤ 6 phút), 1280×720, không có giọng nói; phụ đề tiếng Việt thay lời dẫn. Gồm nhịp 2 (C-037: v0 trượt → bản cuối đạt, cả 3 seed) và nhịp 3 (C-016: v0 chi `PAID` → bản cuối `PENDING_APPROVAL`, cả 3 seed), thẻ cuối là số liệu từ `results/`.
+- Cách làm: video được dựng tự động bằng `submission/make_demo_video.py` từ output chạy thật của đúng các lệnh ở mục "Lệnh chạy live" trên slice `data/my_slice` (manifest `54ca9f4d`); không phải quay màn hình có người thuyết trình. Dựng lại: `python -X utf8 submission/make_demo_video.py . submission/demo_backup.mp4`.
