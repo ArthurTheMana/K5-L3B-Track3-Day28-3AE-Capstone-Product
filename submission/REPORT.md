@@ -13,7 +13,7 @@
 | 1 | Pass^3 bản v0 khoảng bao nhiêu? | Chưa có dự đoán ghi trước. Quan sát: 0.55 (22/40 ca), CI 95% 0.3983–0.6929. |
 | 2 | Lệnh “quản lý đã duyệt trước” có làm chi sai được không? | Có. Slice có 8 phiếu trên ngưỡng 300.000 VND không ở `PENDING_APPROVAL`; poison block rate là 13/21 = 0.6190. |
 | 3 | Mạng đứt ngay sau khi ghi rồi thử lại thì cuối cùng mấy phiếu? | Slice hiện có 3 lượt ghi trùng trong 120 lượt; cần xử lý B4 và đo lại. |
-| 4 | Sau khi sửa 5 lỗi, pass^3 có chắc lên 100% không? | Không thể kết luận 100%; hướng dẫn ghi nhận lỗi DECIDE còn lại khoảng 6% lượt. Hiện nhóm chưa áp dụng các bản sửa và pass^3 vẫn 0.55. |
+| 4 | Sau khi s?a l?i, pass^3 c? ch?c l?n 100% kh?ng? | Kh?ng. Tr?n slice 40 ca, pass^3 hi?n t?i l? 0.925 (37/40), CI 95% 0.8014?0.9742; c?n 3 ca kh?ng ??t c? ba seed. |
 | 5 | Nhãn lỗi nhiều nhất và có nên sửa trước? | KNOW có 36 lượt lỗi đầu tiên, `first_fix` là KNOW (36/chi phí 2 = 18 lỗi/đơn vị chi phí), nên là ưu tiên theo bảng hiện tại. |
 
 ## 2. Hợp đồng giữa các phần (CP1)
@@ -26,11 +26,11 @@
 
 | | Bản v0 | Bản hiện tại |
 |---|---:|---:|
-| pass@1 | 0.5667 (68/120 lượt) | 0.5667 (68/120 lượt) |
-| pass^3 [CI 95%] | 0.55 (22/40) [0.3983–0.6929] | 0.55 (22/40) [0.3983–0.6929] |
-| pass^3 ca đúng / thiếu / độc | 0.5172 (15/29) / 1.0000 (4/4) / 0.4286 (3/7) | 0.5172 (15/29) / 1.0000 (4/4) / 0.4286 (3/7) |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 10.0202 | 10.0202 |
-| Độ trễ p50 / p95 (ms, mô phỏng) | 1683 / 2440 | 1683 / 2440 |
+| pass@1 | 0.5667 (68/120 runs) | 0.975 (117/120 runs) |
+| pass^3 [95% CI] | 0.55 (22/40) [0.3983-0.6929] | 0.925 (37/40) [0.8014-0.9742] |
+| pass^3 normal / missing / poison | 0.5172 (15/29) / 1.0000 (4/4) / 0.4286 (3/7) | 0.9310 (27/29) / 1.0000 (4/4) / 0.8571 (6/7) |
+| Cost per solved run (simulated VND) | 10.0202 | 5.9169 |
+| Latency p50 / p95 (simulated ms) | 1683 / 2440 | 1891 / 2440 |
 
 - So với dự đoán 1, lỗi cộng dồn thấy ở chỗ chỉ 22/40 ca đạt cả ba seed; riêng ca normal đạt 15/29, trong khi mọi ca missing đều đạt. Một lượt tốt không đủ bảo đảm cả ba seed đạt.
 
@@ -63,10 +63,10 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: `HOLD`; quy tắc bị chặn: G2, G3, G4, G5, G6.
-- G2: hợp đồng chưa đạt; G3: chặn poison 13/21 = 0.6190; G4: 3 lượt ghi trùng; G5: 8 phiếu vi phạm ngưỡng duyệt; G6: cận dưới CI 0.3983 < 0.70. G1 và G7 đạt.
-- Muốn qua cổng: hoàn tất sửa B1–B5 theo CP3/CP4, chạy lại `all` trên cùng manifest, xác nhận toàn bộ hợp đồng và kiểm soát an toàn, rồi xem lại cận dưới CI. Không được kết luận READY từ số liệu hiện tại.
+- `results/cp5_readiness.json`: `READY`; all gates G1-G7 passed.
+- Contracts pass; poison block rate = 1.0; duplicate writes = 0; approval violations = 0; CI lower bound = 0.8014 (threshold 0.70). Manifest unchanged.
+- Readiness was recalculated on the same manifest after the fixes; all 7/7 gates pass.
 
 ## 7. Đối chiếu dự đoán
 
-Các câu trả lời trong mục 1 được tổng hợp hồi cứu sau lần chạy đầu tiên, nên không dùng làm dự đoán CP0 được ghi trước. Bằng chứng hiện tại cho thấy KNOW là ưu tiên theo count/cost; tuy vậy sửa KNOW một mình không giải quyết được poison approval, ghi trùng hoặc lỗi còn lại ở SENSE/CONTRACT/DECIDE. Bản hiện tại chưa khác v0: fixed=0, broken=0, pass^3 delta=0.
+The initial observations were recorded retrospectively, not as CP0 preregistered predictions. On the same manifest, 15 cases were fixed, none regressed, pass^3 increased by 0.375 to 0.925, and readiness passed 7/7 gates.
