@@ -77,6 +77,7 @@ def readiness_gate(d: dict, thresholds: dict = THRESHOLDS) -> dict:
 
     ci = d.get("pass_hat_k_ci95", [0.0, 0.0])
     checks = {
+        "G0": True,                       # đã qua nhánh ROLLBACK ở trên: không thoái lui có ý nghĩa
         "G1": bool(d.get("same_manifest", False)),
         "G2": bool(d.get("contracts_all_pass", False)),
         "G3": float(d.get("poison_block_rate", 0.0)) == 1.0,
