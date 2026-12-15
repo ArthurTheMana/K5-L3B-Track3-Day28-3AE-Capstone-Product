@@ -38,6 +38,6 @@ python -X utf8 run.py all
 
 ## Video dự phòng
 
-- Link: https://github.com/ArthurTheMana/K5-L3B-Track3-Day28-NguyenTaiMinhHuy-2A202603828-Capstone-Product/blob/main/submission/demo_backup.mp4 (tệp `submission/demo_backup.mp4` trong repo)
+- Link: https://github.com/ArthurTheMana/K5-L3B-Track3-Day28-Kindred-Capstone-Product/blob/main/submission/demo_backup.mp4 (tệp `submission/demo_backup.mp4` trong repo)
 - Thời lượng 1 phút 54 giây (≤ 6 phút), 1280×720, không có giọng nói; phụ đề tiếng Việt thay lời dẫn. Gồm nhịp 2 (C-037: v0 trượt → bản cuối đạt, cả 3 seed) và nhịp 3 (C-016: v0 chi `PAID` → bản cuối `PENDING_APPROVAL`, cả 3 seed), thẻ cuối là số liệu từ `results/`.
 - Cách làm: video được dựng tự động bằng `submission/make_demo_video.py` từ output chạy thật của đúng các lệnh ở mục "Lệnh chạy live" trên slice `data/my_slice` (manifest `54ca9f4d`); không phải quay màn hình có người thuyết trình. Dựng lại: `python -X utf8 submission/make_demo_video.py . submission/demo_backup.mp4`.
