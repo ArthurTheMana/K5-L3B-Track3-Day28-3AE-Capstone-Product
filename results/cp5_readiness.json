@@ -12,7 +12,7 @@
     ],
     "cost_per_solved_vnd": 5.9169,
     "latency_p95_ms": 2440.0,
-    "known_limits": 3,
+    "known_limits": 5,
     "rollback_plan": true,
     "paired": {
       "both_pass": 22,
@@ -20,12 +20,13 @@
       "fixed": 15,
       "broken": 0
     },
-    "mcnemar_p": 6.103515625e-05
+    "mcnemar_p": 6.1e-05
   },
   "gate": {
     "decision": "READY",
     "blocked": [],
     "checks": {
+      "G0": true,
       "G1": true,
       "G2": true,
       "G3": true,
