@@ -6,6 +6,18 @@ from datetime import datetime
 
 _ID = re.compile(r"Mã đơn:\s*(DH-\d{3})\b")
 _DATE = re.compile(r"Ngày giao:\s*(\S+)")
+# Các dạng ngày phiếu giao có thể in. Đầu ra LUÔN là ISO YYYY-MM-DD: phần sau so chuỗi ngày (B5).
+DATE_FORMATS = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y")
+
+
+def to_iso(raw: str) -> str | None:
+    """Chuẩn hoá một chuỗi ngày về ISO; không đọc được (nhoè, sai dạng, ngày không tồn tại) → None."""
+    for fmt in DATE_FORMATS:
+        try:
+            return datetime.strptime(raw, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
 
 
 def parse(blocks: list[dict]) -> dict:
@@ -18,13 +30,9 @@ def parse(blocks: list[dict]) -> dict:
             out["order_id"], out["order_bbox"] = m.group(1), list(b["bbox"])
         d = _DATE.search(b["text"])
         if d and out["delivered_date"] is None:
-            raw = d.group(1)
-            try:
-                value = datetime.strptime(raw, "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                if "▒" in raw:
-                    continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
+            value = to_iso(d.group(1))
+            if value is None:
+                continue                         # không đoán: để trống, phần sau hỏi lại ngày giao
             out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
     out["ask_back"] = out["delivered_date"] is None
     return out
